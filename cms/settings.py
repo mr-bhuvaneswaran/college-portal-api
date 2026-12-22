@@ -20,7 +20,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/1.11/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'y^%^44o^4ajhws%-vn4l=%8-lj9yhx=)_w@=)b-kfzy@k_ib6y'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'local-development-only')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -82,7 +82,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'cms',
         'USER': 'bhuvanes',
-        'PASSWORD':'bhuvanes',
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
         'HOST':'localhost',
         'PORT': '3060'
     }
